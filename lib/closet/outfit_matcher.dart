@@ -15,16 +15,20 @@ const _warmthOrder = ['none', 'light', 'medium', 'heavy'];
 int _warmthDistance(String a, String b) =>
     (_warmthOrder.indexOf(a) - _warmthOrder.indexOf(b)).abs();
 
-/// Matches each of the server's outfit requirements to the closest item in
-/// the closet of the same category, preferring an exact warmth match and a
-/// matching waterproof flag when the requirement calls for one.
+/// Matches each of the server's outfit requirements to the closest suitable
+/// closet item. A waterproof requirement is mandatory; warmth is matched as
+/// closely as possible among the remaining candidates.
 List<OutfitMatch> matchOutfit({
   required List<OutfitItem> requirements,
   required List<ClosetItem> closet,
 }) {
   return requirements.map((requirement) {
     final candidates = closet
-        .where((item) => item.category.name == requirement.category)
+        .where(
+          (item) =>
+              item.category.name == requirement.category &&
+              (!requirement.waterproof || item.waterproof),
+        )
         .toList();
 
     if (candidates.isEmpty) return OutfitMatch(requirement: requirement);
