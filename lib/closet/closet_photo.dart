@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Displays a saved closet photo and degrades gracefully if its file is gone.
 class ClosetPhoto extends StatelessWidget {
