@@ -1,9 +1,8 @@
-import 'dart:io';
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'add_closet_item_screen.dart';
 import 'closet_item.dart';
+import 'closet_photo.dart';
 import 'closet_photo_picker.dart';
 import 'closet_store.dart';
 
@@ -210,8 +209,12 @@ class _ClosetScreenState extends State<ClosetScreen> {
           )
         : GridView.builder(
             padding: const EdgeInsets.all(12),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: MediaQuery.sizeOf(context).width >= 900
+                  ? 4
+                  : MediaQuery.sizeOf(context).width >= 600
+                  ? 3
+                  : 2,
               crossAxisSpacing: 8,
               mainAxisSpacing: 8,
               childAspectRatio: 0.8,
@@ -219,17 +222,15 @@ class _ClosetScreenState extends State<ClosetScreen> {
             itemCount: _items.length,
             itemBuilder: (context, index) {
               final item = _items[index];
-              return GestureDetector(
-                onTap: () => _openItem(item),
-                child: Card(
-                  clipBehavior: Clip.antiAlias,
+              return Card(
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: () => _openItem(item),
                   child: Column(
                     children: [
                       Expanded(
-                        child: Image.file(
-                          File(item.imagePath),
-                          fit: BoxFit.cover,
-                          width: double.infinity,
+                        child: SizedBox.expand(
+                          child: ClosetPhoto(path: item.imagePath),
                         ),
                       ),
                       Padding(

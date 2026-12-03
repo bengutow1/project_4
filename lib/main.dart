@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'closet/closet_repository.dart';
 import 'closet/closet_screen.dart';
@@ -9,6 +9,51 @@ import 'forecast_card.dart';
 import 'outfit_summary_card.dart';
 
 void main() => runApp(const MyApp());
+
+ThemeData _appTheme(Brightness brightness) {
+  final colors = ColorScheme.fromSeed(
+    seedColor: const Color(0xFF167C72),
+    brightness: brightness,
+  );
+  final outline = OutlineInputBorder(
+    borderRadius: BorderRadius.circular(16),
+    borderSide: BorderSide(color: colors.outlineVariant),
+  );
+
+  return ThemeData(
+    useMaterial3: true,
+    colorScheme: colors,
+    scaffoldBackgroundColor: colors.surface,
+    appBarTheme: AppBarTheme(
+      centerTitle: false,
+      backgroundColor: colors.surface,
+      foregroundColor: colors.onSurface,
+      scrolledUnderElevation: 0,
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: colors.surfaceContainerHighest,
+      border: outline,
+      enabledBorder: outline,
+      focusedBorder: outline.copyWith(
+        borderSide: BorderSide(color: colors.primary, width: 1.5),
+      ),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        minimumSize: const Size.fromHeight(48),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      ),
+    ),
+    cardTheme: CardThemeData(
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: BorderSide(color: colors.outlineVariant),
+      ),
+    ),
+  );
+}
 
 class MyApp extends StatelessWidget {
   const MyApp({
@@ -23,11 +68,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'Weather + Outfit',
-    theme: ThemeData(colorSchemeSeed: Colors.teal),
-    darkTheme: ThemeData(
-      colorSchemeSeed: Colors.teal,
-      brightness: Brightness.dark,
-    ),
+    theme: _appTheme(Brightness.light),
+    darkTheme: _appTheme(Brightness.dark),
     themeMode: ThemeMode.system,
     home: WeatherHome(
       weather: weatherService ?? WeatherService(),
