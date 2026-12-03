@@ -1,9 +1,8 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 
 import '../outfit_summary_card.dart';
 import '../weather_service.dart';
+import 'closet_photo.dart';
 import 'closet_store.dart';
 import 'outfit_matcher.dart';
 
@@ -93,10 +92,7 @@ class _OutfitSlotCard extends StatelessWidget {
                 SizedBox(
                   width: 96,
                   height: 96,
-                  child: Image.file(
-                    File(closetItem.imagePath),
-                    fit: BoxFit.cover,
-                  ),
+                  child: ClosetPhoto(path: closetItem.imagePath),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
